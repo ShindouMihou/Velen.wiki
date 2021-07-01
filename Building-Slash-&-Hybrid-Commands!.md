@@ -126,3 +126,29 @@ command's **name**, **description** or **options**.
 ### 📝 Additional notes
 Hybrid commands shares the same rate-limit with each other which means if a user uses a hybrid command on slash command,
 they will be shown the rate-limited message when they try to use the message command after (vice-versa).
+
+To remove Slash commands, please follow the Javacord way since Velen won't add any abstractions for it otherwise we'd only
+cause possibly inaccurate deletion (for example, deleting slash commands of the same name but different description), an example
+way of removing Javacord is:
+
+```java
+api.getGlobalCommands().thenAccept(commands -> commands.forEach(cmd -> System.out.println("Name: " + cmd.getName() + ": " + cmd.getId())));
+```
+
+This will print out all registered slash commands on your bot in this format:
+```logtalk
+Name: helloworld: 123123123523
+Name: someCommand: 123123213
+```
+
+What you want to get is the part after the colon (`:`) which is the ID, and then perform the following:
+```java
+api.getSlashCommandById(12312312312L).thenAccept(command -> command.deleteGlobal());
+```
+
+Some applies to server slash commands but in server-case, instead of `global`, you replace it with `server` and add an argument which is the `Server`, example:
+
+```java
+Server server = ...;
+api.getSlashCommandById(12312312312L).thenAccept(command -> command.deleteServer(server));
+```
