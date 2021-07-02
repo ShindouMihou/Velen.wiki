@@ -5,3 +5,10 @@ proper order. Here are all the methods of the utility class:
 Collection<Long> : VelenUtils.getOrderedUserMentions(String message);
 Collection<Long> : VelenUtils.getOrderedChannelMentions(String message);
 Collection<Long> : VelenUtils.getOrderedRoleMentions(String message);
+
+Collection<User> : VelenUtils.getOrderedUserMentions(DiscordApi api, String message);
+Collection<Ch..> : VelenUtils.getOrderedChannelMentions(DiscordApi api, String message);
+Collection<Role> : VelenUtils.getOrderedRoleMentions(DiscordApi api, String message);
+
+String           : VelenUtils.getCommandSuggestions(Velen velen, String query);
+```
