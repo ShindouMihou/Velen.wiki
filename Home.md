@@ -1,3 +1,16 @@
+## 📚 Wiki's Table of Contents
+- [Getting Started](https://github.com/ShindouMihou/Velen/wiki/Getting-Started)
+- [Building Velen Component](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)
+- [Building Message Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Commands!)
+- [Building Slash and Hybrid Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Slash-&-Hybrid-Commands!)
+- [Customizing Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager)
+- [Customizing Messages](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component)
+- [Customizing Cooldowns](https://github.com/ShindouMihou/Velen/wiki/Rate-limiter)
+- [Blacklist or Ignoring Users](https://github.com/ShindouMihou/Velen/wiki/Blacklist!)
+- [Fuzzy Command Suggestion](https://github.com/ShindouMihou/Velen/wiki/Fuzzy-Command-Suggestion)
+- [Simple Pagination](https://github.com/ShindouMihou/Velen/wiki/Velen-Pagination-Helper)
+- [Velen Utilities](https://github.com/ShindouMihou/Velen/wiki/Velen-Utils)
+
 # ✨ Velen ![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/ShindouMihou/Velen?label=version&style=flat-square) ![Discord](https://img.shields.io/discord/807084089013174272?color=blue&label=Discord&style=flat-square) ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/ShindouMihou/Velen?color=red&style=flat-square) ![GitHub last commit](https://img.shields.io/github/last-commit/ShindouMihou/Velen?color=orange&style=flat-square)
 Velen is a command framework that is created for Javacord, it aims to be simple to understand and
 easy to create like the library it is using.
@@ -22,19 +35,6 @@ which is the core. Each of the components have their own uses and is decently fl
 |       Normal Commands      	|     ✔️     	|
 |      Mention as Prefix     	|     ✔️     	|
 |        Fast Updates        	|     ✔️     	|
-
-## 📚 Table of Contents
-- [Getting Started](https://github.com/ShindouMihou/Velen/wiki/Getting-Started)
-- [Building Velen Component](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)
-- [Building Message Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Commands!)
-- [Building Slash and Hybrid Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Slash-&-Hybrid-Commands!)
-- [Customizing Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager)
-- [Customizing Messages](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component)
-- [Customizing Cooldowns](https://github.com/ShindouMihou/Velen/wiki/Rate-limiter)
-- [Blacklist or Ignoring Users](https://github.com/ShindouMihou/Velen/wiki/Blacklist!)
-- [Fuzzy Command Suggestion](https://github.com/ShindouMihou/Velen/wiki/Fuzzy-Command-Suggestion)
-- [Simple Pagination](https://github.com/ShindouMihou/Velen/wiki/Velen-Pagination-Helper)
-- [Velen Utilities](https://github.com/ShindouMihou/Velen/wiki/Velen-Utils)
 
 ## ✔️ Ping-Pong Example
 A very simple of a ping-pong command in Velen is:
