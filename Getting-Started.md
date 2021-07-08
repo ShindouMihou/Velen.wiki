@@ -146,3 +146,6 @@ VelenCommand.of("name", velen, (event, message, user, args) -> message.reply("Th
 ```
 
 You can also place them on their own class, more examples and configuration can be found on: https://github.com/ShindouMihou/Velen/wiki/Building-Commands!
+
+## Ending
+The guide here are all simple implementations of how to get started with Velen, if you want to learn more about the components, we highly recommend reading the other parts of the [GitHub Wiki](https://github.com/ShindouMihou/Velen/wiki)
