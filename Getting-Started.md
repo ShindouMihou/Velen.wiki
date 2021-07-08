@@ -4,7 +4,7 @@ This part of the wiki aims to get you comfortable with using Velen as fast as po
 We highly recommend understanding **Javacord** and **Discord Bot Development** first (along with **Java**) before getting into Velen as this library uses plentiful of `Lambdas` and a little bit of `Optionals` along with `CompletableFutures` which aren't for pure beginners of Java.
 
 ## Setting Up Velen
-To setup Velen, you first have to create a `Velen` component (Read more at [Velen Componenet Page](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)) which is the main component of Velen which is in charge of handling and processing everything. The component is extremely configurable with plenty of options to use which we will be going through one by one later, but first, let us create a Velen component through the builder:
+To setup Velen, you first have to create a `Velen` component (Read more at [Velen Component Page](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)) which is the main component of Velen which is in charge of handling and processing everything. The component is extremely configurable with plenty of options to use which we will be going through one by one later, but first, let us create a Velen component through the builder:
 ```java
 Velen velen = Velen.builder().build();
 ```
