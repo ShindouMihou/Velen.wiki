@@ -6,22 +6,35 @@ easy to create like the library it is using.
 Velen has several components: `VelenRateLimiter`, `VelenCommand`, `VelenPrefixManager` and the main `Velen` component
 which is the core. Each of the components have their own uses and is decently flexible to use for many situations.
 
-## ❤️ Installation
-You can easily install Velen through Maven Central by adding these entries onto your `build.gradle` or `pom.xml`:
+## 🎂 Features
+|           Feature          	| Supported 	|
+|:--------------------------:	|:---------:	|
+| Permission-locked commands 	|     ✔️     	|
+|    Role-locked commands    	|     ✔️     	|
+|  Fuzzy Command Suggestion  	|     ✔️     	|
+|  Blacklist (Ignore Users)  	|     ✔️     	|
+|       Prefix Manager       	|     ✔️     	|
+|    Customizable Messages   	|     ✔️     	|
+|         Pagination         	|     ✔️     	|
+|   Rate-limiter (Cooldown)  	|     ✔️     	|
+|       Slash Comamnds       	|     ✔️     	|
+|       Hybrid Commands      	|     ✔️     	|
+|       Normal Commands      	|     ✔️     	|
+|      Mention as Prefix     	|     ✔️     	|
+|        Fast Updates        	|     ✔️     	|
 
-### Maven
-```xml
-<dependency>
-  <groupId>pw.mihou</groupId>
-  <artifactId>Velen</artifactId>
-  <version>1.0.5</version>
-</dependency>
-```
-
-### Gradle
-```gradle
-implementation 'pw.mihou:Velen:1.0.5'
-```
+## 📚 Table of Contents
+- [Getting Started](https://github.com/ShindouMihou/Velen/wiki/Getting-Started)
+- [Building Velen Component](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)
+- [Building Message Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Commands!)
+- [Building Slash and Hybrid Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Slash-&-Hybrid-Commands!)
+- [Customizing Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager)
+- [Customizing Messages](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component)
+- [Customizing Cooldowns](https://github.com/ShindouMihou/Velen/wiki/Rate-limiter)
+- [Blacklist or Ignoring Users](https://github.com/ShindouMihou/Velen/wiki/Blacklist!)
+- [Fuzzy Command Suggestion](https://github.com/ShindouMihou/Velen/wiki/Fuzzy-Command-Suggestion)
+- [Simple Pagination](https://github.com/ShindouMihou/Velen/wiki/Velen-Pagination-Helper)
+- [Velen Utilities](https://github.com/ShindouMihou/Velen/wiki/Velen-Utils)
 
 ## ✔️ Ping-Pong Example
 A very simple of a ping-pong command in Velen is:
@@ -32,3 +45,52 @@ VelenCommand.of("ping", velen, (event, message, user, args) -> message.reply("Po
 DiscordApi api = new DiscordApiBuilder().setToken(token)
                  .addListener(velen).login().join();
 ```
+
+An example of slash command in Velen is:
+```java
+Velen velen = Velen.builder().setDefaultPrefix("v.").build();
+VelenCommand.ofSlash("velenSlash", "A normal velen slash command.", velen, (event, user, args, options, firstResponder) -> 
+          firstResponder.setContent("Hello!").respond()).attach();
+
+DiscordApi api = new DiscordApiBuilder().setToken(token)
+                 .addListener(velen).login().join();
+```
+
+An example of a hybrid command in Velen is:
+```java
+VelenCommand.ofHybrid("velenHybrid", "A velen hybrid command!", velen, 
+                (event, message, user, args) -> message.reply("Hello!"),
+                (event, user, args1, options, firstResponder) -> firstResponder.setContent("Hello").respond())
+                .attach();
+```
+
+You can place the event handlers on their own classes, as well. If you want to learn more about those,
+feel free to look at our Wiki where we explain everything more in detail: 
+- [Slash Commands and Hybrid Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Slash-&-Hybrid-Commands!)
+- [Message Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Commands!)
+
+## ❤️ Installation
+You can easily install Velen through Maven Central by adding these entries onto your `build.gradle` or `pom.xml`:
+
+### Maven
+```xml
+<dependency>
+  <groupId>pw.mihou</groupId>
+  <artifactId>Velen</artifactId>
+  <version>1.0.8</version>
+</dependency>
+```
+
+### Gradle
+```gradle
+implementation 'pw.mihou:Velen:1.0.8'
+```
+
+## ⛰️ Velen is used by
+- [Amelia](https://github.com/ManaNet/Amelia): A Discord bot that is dedicated to a webnovel site called ScribbleHub.
+- More to be added, feel free to create an issue if you want to add yours here!
+
+## 🏎️ How does Velen work?
+Velen works through a single monolith listener who then processes each command invocation onto their own
+respective commands in a multi-threaded fashion (which means each command is on their own threads) when executed,
+similar to a Listener in Javacord (or rather, they are pretty much the same).
