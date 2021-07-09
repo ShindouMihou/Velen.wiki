@@ -3,6 +3,7 @@
 - [Building Velen Component](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)
 - [Building Message Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Commands!)
 - [Building Slash and Hybrid Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Slash-&-Hybrid-Commands!)
+- [Adding Conditions To Commands](https://github.com/ShindouMihou/Velen/wiki/Adding-Conditions-To-Commands)
 - [Customizing Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager)
 - [Customizing Messages](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component)
 - [Customizing Cooldowns](https://github.com/ShindouMihou/Velen/wiki/Rate-limiter)
