@@ -146,7 +146,7 @@ What you want to get is the part after the colon (`:`) which is the ID, and then
 api.getSlashCommandById(12312312312L).thenAccept(command -> command.deleteGlobal());
 ```
 
-Some applies to server slash commands but in server-case, instead of `global`, you replace it with `server` and add an argument which is the `Server`, example:
+The same applies to server slash commands but in server-case, instead of `global`, you replace it with `server` and add an argument which is the `Server`, example:
 
 ```java
 Server server = ...;
