@@ -55,6 +55,13 @@ VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel(
                 .attach();
 ```
 
+Adding a shortcut (alias) to a command:
+```java
+VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hi!"))
+                .addShortcuts("hi", "konnichiwa")
+                .attach();
+```
+
 Setting a description and usage of the command:
 ```java
 VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hi!"))
