@@ -129,38 +129,44 @@ With v1.1.0, Velen now officially supports pagination with buttons. There are tw
 ### Paginate Normal (Button)
 ```java
 VelenCommand.of("paginate", "Paginates through a list of string.", velen, (event, message, user, args) -> {
-          List < String > list = Arrays.asList("sparkling beauty.", "dangerous assassin.", "cute but deadly.", "sparkling star.");
+          List<String> list = Arrays.asList("sparkling beauty.", "dangerous assassin.", "cute but deadly.", "sparkling star.");
 
-          new Paginate < String > (list).paginateWithButtons("someKindOfUniqueThingHere", event, new PaginateButtonEvent < String > () {
+          new Paginate<String>(list).paginateWithButtons("someKindOfUniqueThingHere", event, new PaginateButtonEvent<String> () {
 
             @Override
-            public MessageBuilder onInit(MessageCreateEvent event, String currentItem, int arrow, Paginator <String> paginator) {
+            public MessageBuilder onInit(MessageCreateEvent event, String currentItem, int arrow, Paginator<String> paginator) {
               return new MessageBuilder().setEmbed(paginateEmbed(currentItem, arrow, paginator.size()));
             }
 
             @Override
             public void onPaginate(InteractionImmediateResponseBuilder responder,
               MessageCreateEvent event, Message paginateMessage,
-              String currentItem, int arrow, Paginator <String> paginator) {
+              String currentItem, int arrow, Paginator<String> paginator) {
+
               paginateMessage.edit(paginateEmbed(currentItem, arrow, paginator.size()));
 
               // This is a required line (especially if you are editing the message not through
               // the responder).
               responder.respond();
+
             }
 
             @Override
             public MessageBuilder onEmptyPaginator(MessageCreateEvent event) {
+
               return new MessageBuilder()
                 .setContent("**ERR**:: There are no items found.");
+
             }
 
             @Override
             public void onSelect(InteractionImmediateResponseBuilder responder,
               MessageCreateEvent event, Message paginateMessage,
-              String itemSelected, int arrow, Paginator <String> paginator) {
+              String itemSelected, int arrow, Paginator<String> paginator) {
+
               paginateMessage.delete();
               responder.setContent("You are now a " + itemSelected).respond();
+
             }
 
             private EmbedBuilder paginateEmbed(String currentItem, int arrow, int maximum) {
@@ -192,11 +198,13 @@ VelenCommand.of("paginate", "Paginates through a list of string.", velen, (event
                 public void onPaginate(InteractionImmediateResponseBuilder responder,
                                                                       MessageCreateEvent event, Message paginateMessage,
                                                                       String currentItem, int arrow, Paginator<String> paginator) {
+
                     paginateMessage.edit(paginateEmbed(currentItem, arrow, paginator.size()));
 
                     // This is a required line (especially if you are editing the message not through
                     // the responder).
                     responder.respond();
+
                 }
 
                 @Override
