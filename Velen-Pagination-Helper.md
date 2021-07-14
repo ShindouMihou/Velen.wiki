@@ -1,6 +1,11 @@
 ## 📃 Velen Pagination
-Velen also offers a helper class that helps you paginate items easily with the `Paginate<T>` class, an example
-usage can be seen below:
+Velen also offers a helper class that helps you paginate items easily with the `Paginate<T>` class. All you need is to add a single line, as seen below:
+```java
+new Paginate<?>(someList).paginate(MessageCreateEvent, PaginateEvent<?>(){...},
+Duration);
+```
+
+An example implementation of the above is:
 ```java
 VelenCommand.of("paginate", "Tests pagination.", velen, (event, message, user, args) -> {
 
@@ -124,6 +129,15 @@ new Paginate<>(items, "➡", "⬅", "👍", "👎").paginate(...);
 ## Paginate with Buttons
 With v1.1.0, Velen now officially supports pagination with buttons. There are two types of pagination on Velen as usual which is called `Normal` and `Simple` with the `Simple` lacking a `Select` reaction (or button), an example implementation of both types for buttons is shown below.
 
+To explain a little bit more simply, to create a `Paginate` event on Velen, all you need is to add this line:
+```java
+new Paginate<?>(someList).paginateWithButtons(Unique Identifier, MessageCreateEvent, PaginateButtonEvent<?> () {...},
+Duration);
+```
+
+You can set the Duration to `Duration.ofSeconds(0)` to stop Velen from automatically removing the button listeners
+when the duration time has passed (this is to free up unused listeners).
+
 ![Paginate Normal](https://user-images.githubusercontent.com/69381903/125563614-7037ddc0-82f4-4a37-a4c1-f0053fe30edd.png) ![Paginate Simple](https://user-images.githubusercontent.com/69381903/125563630-20c04591-4677-419a-a49d-1a260de4f210.png)
 
 ### Paginate Normal (Button)
@@ -230,3 +244,8 @@ Q: Paginating with buttons somehow gives **This interaction failed** even though
 A: This is because you are not adding the line: `responder.respond()` or something similar which is needed to tell
 Discord that you responded to the event (Velen, by default, does not add it since we don't want to reduce your rate-limit
 by sending a duplicate empty response).
+
+Q: The buttons aren't removed when Duration of `removeAfter` has passed...
+
+A: This is a known-issue as Javacord (or maybe I haven't found it) has no way of removing components from the
+message for some reason.
