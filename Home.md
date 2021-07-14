@@ -1,3 +1,5 @@
+<img src="https://i.ibb.co/Ny1V3sg/Velen-Banner.png" width="800px" width="250px">
+
 ## 📚 Wiki's Table of Contents
 - [Getting Started](https://github.com/ShindouMihou/Velen/wiki/Getting-Started)
 - [Building Velen Component](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)
@@ -78,13 +80,13 @@ You can easily install Velen through Maven Central by adding these entries onto 
 <dependency>
   <groupId>pw.mihou</groupId>
   <artifactId>Velen</artifactId>
-  <version>1.0.9</version>
+  <version>1.1.1</version>
 </dependency>
 ```
 
 ### Gradle
 ```gradle
-implementation 'pw.mihou:Velen:1.0.9'
+implementation 'pw.mihou:Velen:1.1.1'
 ```
 
 ## ⛰️ Velen is used by
@@ -92,6 +94,8 @@ implementation 'pw.mihou:Velen:1.0.9'
 - More to be added, feel free to create an issue if you want to add yours here!
 
 ## 🏎️ How does Velen work?
-Velen works through a single monolith listener who then processes each command invocation onto their own
-respective commands in a multi-threaded fashion (which means each command is on their own threads) when executed,
-similar to a Listener in Javacord (or rather, they are pretty much the same).
+Velen functions through a single class that acts as the processor of the events, it handles and dispatches
+the events accordingly to the command that was invoked, for example, if a command with the name `help` was invoked
+and received by Velen. It will start to look for the command `help` to see if it is registered or not and if it
+is then it will trigger that event in an **asynchronous** manner, which means all the events are handled in
+different threads.
