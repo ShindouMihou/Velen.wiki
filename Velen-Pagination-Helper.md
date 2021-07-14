@@ -124,6 +124,8 @@ new Paginate<>(items, "➡", "⬅", "👍", "👎").paginate(...);
 ## Paginate with Buttons
 With v1.1.0, Velen now officially supports pagination with buttons. There are two types of pagination on Velen as usual which is called `Normal` and `Simple` with the `Simple` lacking a `Select` reaction (or button), an example implementation of both types for buttons is shown below.
 
+![Paginate Normal](https://user-images.githubusercontent.com/69381903/125563614-7037ddc0-82f4-4a37-a4c1-f0053fe30edd.png) ![Paginate Simple](https://user-images.githubusercontent.com/69381903/125563630-20c04591-4677-419a-a49d-1a260de4f210.png)
+
 ### Paginate Normal (Button)
 ```java
 VelenCommand.of("paginate", "Paginates through a list of string.", velen, (event, message, user, args) -> {
