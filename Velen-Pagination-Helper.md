@@ -120,3 +120,103 @@ Optionally, you can customize the emojis (unicode or Javacord Emoji objects) tha
 ```java
 new Paginate<>(items, "➡", "⬅", "👍", "👎").paginate(...);
 ```
+
+## Paginate with Buttons
+With v1.1.0, Velen now officially supports pagination with buttons. There are two types of pagination on Velen as usual which is called `Normal` and `Simple` with the `Simple` lacking a `Select` reaction (or button), an example implementation of both types for buttons is shown below.
+
+### Paginate Normal (Button)
+```java
+VelenCommand.of("paginate", "Paginates through a list of string.", velen, (event, message, user, args) -> {
+          List < String > list = Arrays.asList("sparkling beauty.", "dangerous assassin.", "cute but deadly.", "sparkling star.");
+
+          new Paginate < String > (list).paginateWithButtons("someKindOfUniqueThingHere", event, new PaginateButtonEvent < String > () {
+
+            @Override
+            public MessageBuilder onInit(MessageCreateEvent event, String currentItem, int arrow, Paginator <String> paginator) {
+              return new MessageBuilder().setEmbed(paginateEmbed(currentItem, arrow, paginator.size()));
+            }
+
+            @Override
+            public void onPaginate(InteractionImmediateResponseBuilder responder,
+              MessageCreateEvent event, Message paginateMessage,
+              String currentItem, int arrow, Paginator <String> paginator) {
+              paginateMessage.edit(paginateEmbed(currentItem, arrow, paginator.size()));
+
+              // This is a required line (especially if you are editing the message not through
+              // the responder).
+              responder.respond();
+            }
+
+            @Override
+            public MessageBuilder onEmptyPaginator(MessageCreateEvent event) {
+              return new MessageBuilder()
+                .setContent("**ERR**:: There are no items found.");
+            }
+
+            @Override
+            public void onSelect(InteractionImmediateResponseBuilder responder,
+              MessageCreateEvent event, Message paginateMessage,
+              String itemSelected, int arrow, Paginator <String> paginator) {
+              paginateMessage.delete();
+              responder.setContent("You are now a " + itemSelected).respond();
+            }
+
+            private EmbedBuilder paginateEmbed(String currentItem, int arrow, int maximum) {
+              return new EmbedBuilder()
+                .setColor(Color.GREEN)
+                .setTitle("Class [" + (arrow + 1) + "/" + maximum + "]")
+                .setDescription("You are selecting the class: " + currentItem);
+            }
+
+          }, Duration.ofMinutes(5));
+}).attach();
+```
+
+### Paginate Simple (Button)
+```java
+VelenCommand.of("paginate", "Paginates through a list of string.", velen, (event, message, user, args) -> {
+            List<String> list = Arrays.asList("sparkling beauty.", "dangerous assassin.", "cute but deadly.", "sparkling star.");
+
+            // The emojis (unicode) on the params is simply setting the
+            // cancel reaction to a trash can.
+            new Paginate<String>(list, "➡", "⬅", "👍", "\uD83D\uDDD1").paginateWithButtons("someKindOfUniqueThingHere", event, new PaginateButtonSimpleEvent<String>() {
+
+                @Override
+                public MessageBuilder onInit(MessageCreateEvent event, String currentItem, int arrow, Paginator<String> paginator) {
+                    return new MessageBuilder().setEmbed(paginateEmbed(currentItem, arrow, paginator.size()));
+                }
+
+                @Override
+                public void onPaginate(InteractionImmediateResponseBuilder responder,
+                                                                      MessageCreateEvent event, Message paginateMessage,
+                                                                      String currentItem, int arrow, Paginator<String> paginator) {
+                    paginateMessage.edit(paginateEmbed(currentItem, arrow, paginator.size()));
+
+                    // This is a required line (especially if you are editing the message not through
+                    // the responder).
+                    responder.respond();
+                }
+
+                @Override
+                public MessageBuilder onEmptyPaginator(MessageCreateEvent event) {
+                    return new MessageBuilder()
+                            .setContent("**ERR**:: There are no items found.");
+                }
+
+                private EmbedBuilder paginateEmbed(String currentItem, int arrow, int maximum) {
+                    return new EmbedBuilder()
+                            .setColor(Color.GREEN)
+                            .setTitle("Class [" + (arrow + 1) + "/" + maximum +"]")
+                            .setDescription("You are looking at the class: " + currentItem);
+                }
+
+            }, Duration.ofMinutes(5));
+}).attach();
+```
+
+## Common Issues
+Q: Paginating with buttons somehow gives **This interaction failed** even though the message was changed, etc...
+
+A: This is because you are not adding the line: `responder.respond()` or something similar which is needed to tell
+Discord that you responded to the event (Velen, by default, does not add it since we don't want to reduce your rate-limit
+by sending a duplicate empty response).
