@@ -34,6 +34,12 @@ VelenCommand.of("hi", velen, (event, message, user, arg) -> event.getChannel().s
                 .setCooldown(Duration.ofSeconds(0)).attach();
 ```
 
+Locking a certain command to a certain server:
+```java
+VelenCommand.of("hi", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hello!"))
+                .setServerOnly(true, 807084089013174272L).attach();
+```
+
 Locking a certain command to a certain role:
 ```java
 VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hi!"))
