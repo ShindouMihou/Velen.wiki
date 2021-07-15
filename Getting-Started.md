@@ -23,13 +23,11 @@ Velen velen = Velen.builder()
 
 By default, the default cooldown time is of ten seconds but you can change it per-command and globally.
 
-## Configuring Messages
+## Configuring Messages & Prefix Manager
 
-As of Velen 2.0, please read [Configurable Message](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component) for a more organized and simpler understanding of this category.
-
-## Prefix Manager
-
-As of `Velen 2.0`, please read [Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager) for a more organized and simpler understanding of this category.
+As of Velen 2.0, these two categories on this page has been deprecated in favor of their own Wiki Page which is a more organized, simpler and more detailed understanding of each categories:
+- [Configurable Message](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component)
+- [Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager)
 
 ## Blacklisting (ignoring users)
 Velen supports blacklisting users from triggering commands on the bot which you can easily setup by adding a Blacklist on the builder (non-persistent blacklist example):
