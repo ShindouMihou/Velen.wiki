@@ -23,45 +23,100 @@ Velen velen = Velen.builder()
 
 By default, the default cooldown time is of ten seconds but you can change it per-command and globally.
 
-To change the message sent whenever the user is on cooldown, all you have to do is write another line:
-```java
-Velen velen = Velen.builder()
-                   .setDefaultCooldownTime(Duration.ofSeconds(10))
-                   .setRatelimitedMessage((remainingSeconds, user, channel, command) -> 
-                       "You are currently rate-limited for " + remainingSeconds + " seconds.")
-                   .build();
-```
-
 ## Configuring Messages
 The next part of Velen that is configurable is called `Messages` to which the `rate-limit message` is part of, this component of Velen is used to get the message to be sent to the user for certain events like `No Permission` or `No role`.
 
-You can easily configure the No Permission message of Velen by adding another line to the builder:
+First of all, we have to understand how the Configurable Message API of Velen works.
+### Configurable Message
+To understand the Configurable Message API of Velen, there are two things you have to take note. One, all messages follows the same format which means all messages have to go through something like `.ofNormal(...)` or `.ofEmbed`.
+
+Secondly, all configurable messages have two types:
+- `Normal`: A message that is sent as text with an expected return type being of `String`.
+- `Embed`: A message that is sent as an embed with an expected return type being of `EmbedBuilder`.
+
+The two methods that all configurable messages share are:
+- `ofEmbed(...)`: Creates an Embed Message that will be sent when event is triggered.
+- `ofNormal(...)`: Creates an ordinary text message that will be sent when event is triggered.
+
+### No Permission Message
+An example of configuring the **No Permission** message of Velen is:
+
+#### Normal Message
 ```java
 Velen velen = Velen.builder()
-                   .setNoPermissionMessage((permission, user, channel, command) -> "You need the permission(s): " 
-                       + permission.stream().map(Enum::name).collect(Collectors.joining(",")) + " to use this command!")
-                   .build();
+                  .setNoPermissionMessage(VelenPermissionMessage
+                        .ofNormal((permission, user, channel, command) -> 
+                                          "You do not have the permission(s): " + permission
+                                          .stream().map(PermissionType::name).collect(Collectors.joining(", ")) + " to use this command!"))
+                  .build();
 ```
 
-And after setting that, if a user attempts to execute a command without the exact permission to use it, the bot will reply: 
+#### Embed Message
+```java
+Velen velen = Velen.builder()
+                  .setNoPermissionMessage(VelenPermissionMessage.ofEmbed((permission, user, channel, command) -> new EmbedBuilder()
+                                  .setTitle("You do not meet the permissions!")
+                                  .setDescription("You need the permission(s): " + permission
+                                  .stream().map(PermissionType::name).collect(Collectors.joining(", ")) + " to use this command!")))
+                  .build();
+```
+
+And after setting that, if a user attempts to execute a command without the exact permission to use it, the bot will reply (Normal): 
 ```
 You need the permission(s): PERMISSION_A, PERMISSION_B, PERMISSION_C to use this command!
 ```
 
+### No Role Message
 You can also opt to change the `No Role` message as well, an example would be:
+
+#### Normal Message
 ```java
 Velen velen = Velen.builder()
-                   .setNoRoleMessage((roles, user, channel, command) -> 
-                       "You need the role(s): " + roles + " to use this command!")
+                   .setNoRoleMessage(VelenRoleMessage
+                        .ofNormal((roles, user, channel, command) 
+                                  -> "You do not have the role(s): " + roles + " to use this command!"))
                    .build();
 ```
 
-What Velen would do when the user does not have the role to use the command would send a message like:
+#### Embed Message
+```java
+Velen velen = Velen.builder()
+                   .setNoRoleMessage(VelenRoleMessage
+                        .ofEmbed((roles, user, channel, command) 
+                                  -> new EmbedBuilder()
+                        .setTitle("You do not meet the roles!")
+                        .setDescription("You need the role(s): " + roles + " to use this command!")))
+                   .build();
+```
+
+What Velen would do when the user does not have the role to use the command would send a message like (Normal):
 ```
 You need the role(s): @ROLE_A, @ROLE_B to use this command!
 ```
 Naturally, we have all `ALLOWED_MENTIONS` disabled **which means the bot will not ping the roles mentioned**.
 
+### Rate-limited Message
+You can also opt to change the `No Role` message as well, an example would be:
+
+#### Normal Message
+```java
+Velen velen = Velen.builder()
+                  .setRatelimitedMessage(VelenRatelimitMessage
+                        .ofNormal((remainingSeconds, user, channel, command) 
+                                 -> "Please wait " + remainingSeconds + " seconds to use this command!"))
+                  .build();
+```
+
+#### Embed Message
+```java
+Velen velen = Velen.builder()
+                  .setRatelimitedMessage(VelenRatelimitMessage
+                        .ofEmbed((remainingSeconds, user, channel, command) 
+                                 -> new EmbedBuilder()
+                                .setTitle("You are rate-limited!")
+                                .setDescription("You are currently rate-limited for " + remainingSeconds + " seconds!")))
+                  .build();
+```
 
 ## Prefix Manager
 Another easy to understand option of Velen which is the Prefix Manager, this is where you set the default prefix that will be used
@@ -87,7 +142,11 @@ Velen velen = ...;
 velen.getPrefixManager().setPrefix(123123123L, "prefixHere");
 ```
 
-We also recommend using: `velen.getPrefixManager().setPrefix(123123123L, "prefixHere");` when changing the prefix of a server on your database (for performance), otherwise, after the value on the database has changed, you can also use `velen.getPrefixManager().reloadPrefix(123123123L)` to tell Velen to refetch the prefix of the server from the database.
+### Changing the Database Value Through VelenPrefixManager
+With `v2.0`, you can now set the prefix of the server through `VelenPrefixManager` by first creating a special type of `VelenPrefixManager` which is: `new VelenPrefixManager(Default Prefix, Loader for Server Prefixes, Modifier for Server Prefixes)`, an explanation of all the parameters are:
+- `Default Prefix`: This is the default prefix that all servers will use if the `Loader` returns nothing.
+- `Loader for Server Prefixes`: This is the loader which Velen will use to get the prefix of the user from the database.
+- `Modifier for Server Prefixes`: This is ran whenever the method `setPrefix(Server ID, Prefix)` is used, it should be used to change the database value, for example: `(pair -> database.set(pair.getLeft(), pair.getRight())`. In the example, `pair.getLeft()` is the `Server ID` and `pair.getRight()` is the `New Prefix`.
 
 ## Blacklisting (ignoring users)
 Velen supports blacklisting users from triggering commands on the bot which you can easily setup by adding a Blacklist on the builder (non-persistent blacklist example):
