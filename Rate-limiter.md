@@ -11,8 +11,7 @@ Velen velen = Velen.builder()
 You can add your own functions to the Rate-limiter by simply adding different interceptors, an example that would log
 a message whenever a user is released from rate-limit is:
 ```java
-velen.getRatelimiter().addInterceptor(ratelimitObject -> log.debug("User {} was released from rate-limit on command {}", ratelimitObject.getUser(), ratelimitObject.getCommand(), 
-    RatelimitInterceptorPosition.RELEASE);
+velen.getRatelimiter().addInterceptor(ratelimitObject -> log.debug("User {} was released from rate-limit on command {}", ratelimitObject.getUser(), ratelimitObject.getCommand(), RatelimitInterceptorPosition.RELEASE);
 ```
 
 ***
