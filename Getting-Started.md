@@ -25,8 +25,9 @@ By default, the default cooldown time is of ten seconds but you can change it pe
 
 ## Configuring Messages
 
-**WARNING**
-As of Velen 2.0, we highly recommend reading [Configurable Message](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component) instead since it is more organized than the current page.
+**WARNING:** As of Velen 2.0, we highly recommend reading [Configurable Message](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component) instead since it is more organized than the current page.
+
+***
 
 The next part of Velen that is configurable is called `Messages` to which the `rate-limit message` is part of, this component of Velen is used to get the message to be sent to the user for certain events like `No Permission` or `No role`.
 
@@ -117,6 +118,10 @@ Velen velen = Velen.builder()
 ```
 
 ## Prefix Manager
+
+**WARNING:** As of Velen 2.0, please read [Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager) for a more organized and simpler understanding of this category.
+***
+
 Another easy to understand option of Velen which is the Prefix Manager, this is where you set the default prefix that will be used
 on all servers (unless you configure the Prefix Manager to use a per-server prefix which we will get into later), yes you heard me right... per-server prefixes is supported easily through this!
 
@@ -140,7 +145,6 @@ Velen velen = ...;
 velen.getPrefixManager().setPrefix(123123123L, "prefixHere");
 ```
 
-Please read [Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager) for a more organized and simpler understanding of this category.
 
 ## Blacklisting (ignoring users)
 Velen supports blacklisting users from triggering commands on the bot which you can easily setup by adding a Blacklist on the builder (non-persistent blacklist example):
