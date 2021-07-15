@@ -82,6 +82,6 @@ Velen velen = Velen.builder().setRatelimitedMessage(VelenRatelimitMessage.ofNorm
 Velen velen = Velen.builder().setRatelimitedMessage(VelenRatelimitMessage.ofEmbed(
                      (remainingSeconds, user, channel, command) -> new EmbedBuilder()
                          .setTitle("You are rate-limited!")
-                         .setDescription("You are currently rate-limited for " + remainingSeconds + " seconds!")))
-                  .build();
+                         .setDescription("You are currently rate-limited for " + remainingSeconds + " seconds!"))
+                     ).build();
 ```
