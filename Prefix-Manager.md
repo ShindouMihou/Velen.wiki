@@ -21,7 +21,12 @@ The loader is also not just limited to external databases, in fact, you can even
 store stuff there but database is recommended for persistence.
 
 ## 🧱 Changing the Database Value Through VelenPrefixManager
-With `v2.0`, you can now set the prefix of the server through `VelenPrefixManager` by first creating a special type of `VelenPrefixManager` which is: `new VelenPrefixManager(Default Prefix, Loader for Server Prefixes, Modifier for Server Prefixes)`, an explanation of all the parameters are:
+With `v2.0`, you can now set the prefix of the server through `VelenPrefixManager` by first creating a special type of `VelenPrefixManager` which is: 
+```java
+new VelenPrefixManager(Default Prefix, Loader for Server Prefixes, Modifier for Server Prefixes)
+````
+
+An explanation of all the parameters are:
 - `Default Prefix`: This is the default prefix that all servers will use if the `Loader` returns nothing.
 - `Loader for Server Prefixes`: This is the loader which Velen will use to get the prefix of the user from the database.
 - `Modifier for Server Prefixes`: This is ran whenever the method `setPrefix(Server ID, Prefix)` is used, it should be used to change the database value, for example: `(pair -> database.set(pair.getLeft(), pair.getRight())`. In the example, `pair.getLeft()` is the `Server ID` and `pair.getRight()` is the `New Prefix`.
