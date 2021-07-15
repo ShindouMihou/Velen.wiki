@@ -17,10 +17,10 @@ An example of configuring the `No Permission` message of Velen is:
 
 #### Normal Message
 ```java
-Velen velen = Velen.builder()
-                 .setNoPermissionMessage(VelenPermissionMessage.ofNormal((permission, user, channel, command) -> 
-                     "You do not have the permission(s): " + permission.stream().map(PermissionType::name)
-                     .collect(Collectors.joining(", ")) + " to use this command!"))
+Velen velen = Velen.builder().setNoPermissionMessage(VelenPermissionMessage.ofNormal(
+                     (permission, user, channel, command) -> "You do not have the permission(s): " 
+                     + permission.stream().map(PermissionType::name).collect(Collectors.joining(", ")) 
+                     + " to use this command!"))
                   .build();
 ```
 
@@ -45,17 +45,16 @@ You can also opt to change the `No Role` message as well, an example would be:
 
 #### Normal Message
 ```java
-Velen velen = Velen.builder()
-                   .setNoRoleMessage(VelenRoleMessage.ofNormal((roles, user, channel, command) 
-                       -> "You do not have the role(s): " + roles + " to use this command!"))
+Velen velen = Velen.builder().setNoRoleMessage(VelenRoleMessage.ofNormal(
+                     (roles, user, channel, command) -> "You do not have the role(s): " + roles + " to use this command!"))
                    .build();
 ```
 
 #### Embed Message
 ```java
-Velen velen = Velen.builder()
-                   .setNoRoleMessage(VelenRoleMessage.ofEmbed((roles, user, channel, command) 
-                     -> new EmbedBuilder().setTitle("You do not meet the roles!")
+Velen velen = Velen.builder().setNoRoleMessage(VelenRoleMessage.ofEmbed(
+                     (roles, user, channel, command) -> new EmbedBuilder()
+                        .setTitle("You do not meet the roles!")
                         .setDescription("You need the role(s): " + roles + " to use this command!")))
                    .build();
 ```
@@ -71,17 +70,16 @@ You can also opt to change the `You are currently rate-limited` message as well,
 
 #### Normal Message
 ```java
-Velen velen = Velen.builder()
-                  .setRatelimitedMessage(VelenRatelimitMessage.ofNormal((remainingSeconds, user, channel, command) 
-                      -> "Please wait " + remainingSeconds + " seconds to use this command!"))
+Velen velen = Velen.builder().setRatelimitedMessage(VelenRatelimitMessage.ofNormal(
+                     (remainingSeconds, user, channel, command) -> "Please wait " + remainingSeconds + 
+                     " seconds to use this command!"))
                   .build();
 ```
 
 #### Embed Message
 ```java
-Velen velen = Velen.builder()
-                  .setRatelimitedMessage(VelenRatelimitMessage.ofEmbed((remainingSeconds, user, channel, command) 
-                      -> new EmbedBuilder()
+Velen velen = Velen.builder().setRatelimitedMessage(VelenRatelimitMessage.ofEmbed(
+                     (remainingSeconds, user, channel, command) -> new EmbedBuilder()
                          .setTitle("You are rate-limited!")
                          .setDescription("You are currently rate-limited for " + remainingSeconds + " seconds!")))
                   .build();
