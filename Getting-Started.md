@@ -53,8 +53,8 @@ Velen velen = Velen.builder()
 #### Embed Message
 ```java
 Velen velen = Velen.builder()
-                  .setNoPermissionMessage(VelenPermissionMessage.ofEmbed((permission, user, channel, command) -> new EmbedBuilder()
-                                  .setTitle("You do not meet the permissions!")
+                  .setNoPermissionMessage(VelenPermissionMessage.ofEmbed((permission, user, channel, command) 
+                                  -> new EmbedBuilder().setTitle("You do not meet the permissions!")
                                   .setDescription("You need the permission(s): " + permission
                                   .stream().map(PermissionType::name).collect(Collectors.joining(", ")) + " to use this command!")))
                   .build();
