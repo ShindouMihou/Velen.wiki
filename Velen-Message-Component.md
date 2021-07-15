@@ -46,7 +46,8 @@ You can also opt to change the `No Role` message as well, an example would be:
 #### Normal Message
 ```java
 Velen velen = Velen.builder().setNoRoleMessage(VelenRoleMessage.ofNormal(
-                     (roles, user, channel, command) -> "You do not have the role(s): " + roles + " to use this command!"))
+                     (roles, user, channel, command) -> "You do not have the role(s): " 
+                     + roles + " to use this command!"))
                    .build();
 ```
 
