@@ -13,7 +13,7 @@ The two methods that all configurable messages share are:
 - `ofNormal(...)`: Creates an ordinary text message that will be sent when event is triggered.
 
 ## ⛔ No Permission Message
-An example of configuring the **No Permission** message of Velen is:
+An example of configuring the `No Permission` message of Velen is:
 
 #### Normal Message
 ```java
@@ -66,7 +66,7 @@ You need the role(s): @ROLE_A, @ROLE_B to use this command!
 Naturally, we have all `ALLOWED_MENTIONS` disabled **which means the bot will not ping the roles mentioned**.
 
 ## 🚫 Rate-limited Message
-You can also opt to change the `No Role` message as well, an example would be:
+You can also opt to change the `You are currently rate-limited` message as well, an example would be:
 
 #### Normal Message
 ```java
