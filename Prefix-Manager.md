@@ -1,5 +1,5 @@
 ## ⚙️ Velen Prefix Manager
-Another easy to understand option of Velen which is the Prefix Manager, this is where you set the default prefix that will be used
+Another easy to understand option of Velen is the Prefix Manager, this is where you set the default prefix that will be used
 on all servers (unless you configure the Prefix Manager to use a per-server prefix which we will get into later), yes you heard me right... per-server prefixes is supported easily through this!
 
 ## 💞 Changing Default Prefix
