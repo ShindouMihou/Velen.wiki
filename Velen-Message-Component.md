@@ -12,7 +12,7 @@ The two methods that all configurable messages share are:
 - `ofEmbed(...)`: Creates an Embed Message that will be sent when event is triggered.
 - `ofNormal(...)`: Creates an ordinary text message that will be sent when event is triggered.
 
-### No Permission Message
+### ⛔ No Permission Message
 An example of configuring the **No Permission** message of Velen is:
 
 #### Normal Message
@@ -39,7 +39,7 @@ And after setting that, if a user attempts to execute a command without the exac
 You need the permission(s): PERMISSION_A, PERMISSION_B, PERMISSION_C to use this command!
 ```
 
-### No Role Message
+### 🚷 No Role Message
 You can also opt to change the `No Role` message as well, an example would be:
 
 #### Normal Message
@@ -65,7 +65,7 @@ You need the role(s): @ROLE_A, @ROLE_B to use this command!
 ```
 Naturally, we have all `ALLOWED_MENTIONS` disabled **which means the bot will not ping the roles mentioned**.
 
-### Rate-limited Message
+### 🚫 Rate-limited Message
 You can also opt to change the `No Role` message as well, an example would be:
 
 #### Normal Message
