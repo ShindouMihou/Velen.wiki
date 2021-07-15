@@ -40,6 +40,6 @@ An explanation of all the parameters are:
 
 An example implementation of such would be:
 ```java
-new VelenPrefixManager("v.", key -> Database.find(Filters.eq("server", key)).first().getString("prefix"), 
+new VelenPrefixManager("v.", key -> Database.find("server", key).getString("prefix"), 
                              pair -> Database.find("server", pair.getLeft()).set("prefix", pair.getRight));
 ```
