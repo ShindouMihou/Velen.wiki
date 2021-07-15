@@ -25,7 +25,7 @@ By default, the default cooldown time is of ten seconds but you can change it pe
 
 ## Configuring Messages
 
-As of Velen 2.0, we highly recommend reading [Configurable Message](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component).
+As of Velen 2.0, please read [Configurable Message](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component) for a more organized and simpler understanding of this category.
 
 ## Prefix Manager
 
