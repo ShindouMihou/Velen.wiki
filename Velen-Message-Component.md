@@ -18,19 +18,20 @@ An example of configuring the `No Permission` message of Velen is:
 #### Normal Message
 ```java
 Velen velen = Velen.builder()
-                  .setNoPermissionMessage(VelenPermissionMessage.ofNormal((permission, user, channel, command) -> 
-                      "You do not have the permission(s): " + permission.stream().map(PermissionType::name)
-                      .collect(Collectors.joining(", ")) + " to use this command!"))
+                 .setNoPermissionMessage(VelenPermissionMessage.ofNormal((permission, user, channel, command) -> 
+                     "You do not have the permission(s): " + permission.stream().map(PermissionType::name)
+                     .collect(Collectors.joining(", ")) + " to use this command!"))
                   .build();
 ```
 
 #### Embed Message
 ```java
-Velen velen = Velen.builder()
-                  .setNoPermissionMessage(VelenPermissionMessage.ofEmbed((permission, user, channel, command) 
-                                  -> new EmbedBuilder().setTitle("You do not meet the permissions!")
+Velen velen = Velen.builder().setNoPermissionMessage(VelenPermissionMessage.ofEmbed(
+                                  (permission, user, channel, command) -> new EmbedBuilder()
+                                  .setTitle("You do not meet the permissions!")
                                   .setDescription("You need the permission(s): " + permission
-                                  .stream().map(PermissionType::name).collect(Collectors.joining(", ")) + " to use this command!")))
+                                  .stream().map(PermissionType::name).collect(Collectors.joining(", ")) 
+                                  + " to use this command!")))
                   .build();
 ```
 
