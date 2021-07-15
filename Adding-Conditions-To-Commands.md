@@ -2,14 +2,14 @@
 You can now add conditions to your commands which will allow you
 more flexibility over the conditions of your commands (instead of the limited `requirePermission` or `requireRoles`).
 
-Adding conditions to a command:
+## 🚳 Adding Conditions to a Command
 ```java
 VelenCommand.of("say", velen, (event, message, user, args) -> message.reply("Hello World!"))
                 .addCondition(event -> event.getMessageContent().contains("Hello"))
                 .attach();
 ```
 
-Adding conditions and condition not met message to a command:
+## 🚫 Adding conditions and condition not met message to a command
 ```java
 VelenCommand.of("say", velen, (event, message, user, args) -> message.reply("Hello World!"))
                 .addCondition(event -> event.getMessageContent().contains("Hello"))
@@ -18,7 +18,7 @@ VelenCommand.of("say", velen, (event, message, user, args) -> message.reply("Hel
                 .attach();
 ```
 
-You can also set the conditional message to an Embed through the Customizable Message API, example:
+## 🙅‍♂️ Adding conditions and an embed conditions not met message to a command
 ```java
 VelenCommand.of("say", velen, (event, message, user, args) -> message.reply("Hello World!"))
                 .addCondition(event -> event.getMessageContent().contains("Hello"))
