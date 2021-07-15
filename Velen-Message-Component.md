@@ -1,8 +1,7 @@
 ## 🗨️ Velen Message Component
-This is the part of Velen where you can customize the no permission, no role and rate-limited message.
+This is the part of Velen where you can customize the no permission, no role and rate-limited message. First of all, we have to understand how the Configurable Message API of Velen works.
 
-First of all, we have to understand how the Configurable Message API of Velen works.
-### Configurable Message
+## 🧱 Configurable Message
 To understand the Configurable Message API of Velen, there are two things you have to take note. One, all messages follows the same format which means all messages have to go through something like `.ofNormal(...)` or `.ofEmbed`.
 
 Secondly, all configurable messages have two types:
