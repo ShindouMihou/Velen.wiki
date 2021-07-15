@@ -1,4 +1,7 @@
 ## ⚙️ Velen Prefix Manager
+Another easy to understand option of Velen which is the Prefix Manager, this is where you set the default prefix that will be used
+on all servers (unless you configure the Prefix Manager to use a per-server prefix which we will get into later), yes you heard me right... per-server prefixes is supported easily through this!
+
 This component is in charge of providing prefixes to all the servers whether it'd be a per-server prefix or a single 
 prefix for all servers, by default, all servers uses the prefix `v.` but that is easily changeable through the builder.
 ```java
