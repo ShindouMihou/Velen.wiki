@@ -29,32 +29,7 @@ As of Velen 2.0, we highly recommend reading [Configurable Message](https://gith
 
 ## Prefix Manager
 
-**WARNING:** As of Velen 2.0, please read [Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager) for a more organized and simpler understanding of this category.
-***
-
-Another easy to understand option of Velen which is the Prefix Manager, this is where you set the default prefix that will be used
-on all servers (unless you configure the Prefix Manager to use a per-server prefix which we will get into later), yes you heard me right... per-server prefixes is supported easily through this!
-
-But first, before we move to the per-server prefixes, let us change the default prefix that Velen will use on all servers which is `v.`. Changing this prefix is as simple as adding one single line on the builder:
-```java
-Velen velen = Velen.builder().setDefaultPrefix("a.").build();
-```
-
-The line above will make Velen use the prefix: `a.` on all servers from now on.
-
-BUUUT! You can use per-server prefixes, this requires you to have a database of some sort, for example: `MongoDB` or `Redis`. To setup Velen to use a per-server (persistent) prefix, all you need is to create a new `VelenPrefixManager` and add it to the builder, an example:
-```java
-Velen velen = Velen.builder().setPrefixManager(new VelenPrefixManager("v.", 
-                        key -> MongoDB.collection("servers", "prefixes").find(Filters.eq("server", key)).first()
-                               .getString("prefix"))).build();
-```
-
-What the line above does is tell Velen to fetch the prefix on the `MongoDB` database and cache it to use for the exact server. The `key` value is the server's id. You can also use a non-persistent version or a hard-coded through the default Velen Prefix Manager, an example would be:
-```java
-Velen velen = ...;
-velen.getPrefixManager().setPrefix(123123123L, "prefixHere");
-```
-
+As of `Velen 2.0`, please read [Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager) for a more organized and simpler understanding of this category.
 
 ## Blacklisting (ignoring users)
 Velen supports blacklisting users from triggering commands on the bot which you can easily setup by adding a Blacklist on the builder (non-persistent blacklist example):
