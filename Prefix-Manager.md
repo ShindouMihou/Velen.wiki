@@ -37,3 +37,9 @@ An explanation of all the parameters are:
 - **Default Prefix**: This is the default prefix that all servers will use if the `Loader` returns nothing.
 - **Loader for Server Prefixes**: This is the loader which Velen will use to get the prefix of the user from the database.
 - **Modifier for Server Prefixes**: This is ran whenever the method `setPrefix(Server ID, Prefix)` is used, it should be used to change the database value, for example: `(pair -> database.set(pair.getLeft(), pair.getRight())`. In the example, `pair.getLeft()` is the `Server ID` and `pair.getRight()` is the `New Prefix`.
+
+An example implementation of such would be:
+```java
+new VelenPrefixManager("v.", key -> Database.find(Filters.eq("server", key)).first().getString("prefix"), 
+                             pair -> Database.find("server", pair.getLeft()).set("prefix", pair.getRight));
+```
