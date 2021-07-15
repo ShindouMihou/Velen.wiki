@@ -24,6 +24,10 @@ Velen velen = Velen.builder()
 By default, the default cooldown time is of ten seconds but you can change it per-command and globally.
 
 ## Configuring Messages
+
+**WARNING**
+As of Velen 2.0, we highly recommend reading [Configurable Message](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component) instead since it is more organized than the current page.
+
 The next part of Velen that is configurable is called `Messages` to which the `rate-limit message` is part of, this component of Velen is used to get the message to be sent to the user for certain events like `No Permission` or `No role`.
 
 First of all, we have to understand how the Configurable Message API of Velen works.
@@ -136,11 +140,7 @@ Velen velen = ...;
 velen.getPrefixManager().setPrefix(123123123L, "prefixHere");
 ```
 
-### Changing the Database Value Through VelenPrefixManager
-With `v2.0`, you can now set the prefix of the server through `VelenPrefixManager` by first creating a special type of `VelenPrefixManager` which is: `new VelenPrefixManager(Default Prefix, Loader for Server Prefixes, Modifier for Server Prefixes)`, an explanation of all the parameters are:
-- `Default Prefix`: This is the default prefix that all servers will use if the `Loader` returns nothing.
-- `Loader for Server Prefixes`: This is the loader which Velen will use to get the prefix of the user from the database.
-- `Modifier for Server Prefixes`: This is ran whenever the method `setPrefix(Server ID, Prefix)` is used, it should be used to change the database value, for example: `(pair -> database.set(pair.getLeft(), pair.getRight())`. In the example, `pair.getLeft()` is the `Server ID` and `pair.getRight()` is the `New Prefix`.
+Please read [Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager) for a more organized and simpler understanding of this category.
 
 ## Blacklisting (ignoring users)
 Velen supports blacklisting users from triggering commands on the bot which you can easily setup by adding a Blacklist on the builder (non-persistent blacklist example):
