@@ -7,7 +7,7 @@ Velen velen = Velen.builder()
                 .setDefaultCooldownTime(Duration.ofSeconds(10));
 ```
 
-## Adding Interceptors
+## 🎆 Adding Interceptors
 You can add your own functions to the Rate-limiter by simply adding different interceptors, an example that would log
 a message whenever a user is released from rate-limit is:
 ```java
