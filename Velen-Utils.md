@@ -11,4 +11,7 @@ Collection<Ch..> : VelenUtils.getOrderedChannelMentions(DiscordApi api, String m
 Collection<Role> : VelenUtils.getOrderedRoleMentions(DiscordApi api, String message);
 
 String           : VelenUtils.getCommandSuggestions(Velen velen, String query);
+Pair<Map<Str,Str>, Str[]> : VeleUtils.parseArgumentArgsArray(String[] args);
+String[]         : VelenUtils.splitContent(String);
+boolean          : VelenUtils.startsWithMention(String content, String mentionId);
 ```
