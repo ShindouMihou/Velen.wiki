@@ -132,7 +132,7 @@ cause possibly inaccurate deletion (for example, deleting slash commands of the 
 way of removing Javacord is:
 
 ```java
-api.getGlobalCommands().thenAccept(commands -> commands.forEach(cmd -> System.out.println("Name: " + cmd.getName() + ": " + cmd.getId())));
+velen.getAllSlashCommandIds(api).thenAccept(list -> list.forEach((id, name) -> System.out.println("Name: " + name + ": " + id)));
 ```
 
 This will print out all registered slash commands on your bot in this format:
