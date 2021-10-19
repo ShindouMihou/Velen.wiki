@@ -18,12 +18,12 @@ We'll tackle these two structures first as the two structures are actually the s
    
    &[twoOptions]: subcommand {
       desc: This is a subcommand.
-      &[optionOne]: {
+      &[optionOne]: option {
          type: string
          desc: This is an option.
       }
 
-      &[optionTwo]: {
+      &[optionTwo]: option {
          type: string
          desc: This is an option.
       }
@@ -31,7 +31,7 @@ We'll tackle these two structures first as the two structures are actually the s
 
    &[oneOption]: subcommand {
       desc: This is a subcommand.
-      &[optionOne]: {
+      &[optionOne]: option {
          type: string
          desc: This is an option.
       }
