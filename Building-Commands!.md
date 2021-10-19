@@ -177,6 +177,12 @@ velen.addHandler("hybrid.ping", (event, responder, user, args) -> {
 });
 ```
 
+## 🍡 Loading Commands
+Velen can automatically load all the commands for you, all you have to do is specify all the folders that you want Velen to load. For example, if you want Velen to load all the commands in `examples` folder which includes (message, slash, and hybrid), all you have to do is add this line of code:
+```java
+velen.loadFrom("examples");
+```
+
 # 🎭  Conclusion
 
 And that's quite literally how the command works, in fact, you can make it into two lines but for the sake for
@@ -184,3 +190,5 @@ readability, I've decided to expand the lambda function. Velen allows you to hav
 and slash commands which is a key feature of the framework, but you can also opt to using multiple handlers.
 
 That is the beauty of Velen Mirror and how you can make an entire Discord bot with very little code, did you like it?
+
+> 📶 **NOTICE**: It is recommended that you look at the full examples of each type @ [Examples](https://github.com/ShindouMihou/Velen/tree/master/examples) to understand fully how this entire thing looks in both code and structure.
