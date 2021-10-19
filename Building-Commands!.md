@@ -1,121 +1,186 @@
-## 📛 Velen Command
-This is the most amusing part of Velen which takes a lot of inspiration from the library it uses. A VelenCommand is
-composed of two parts, the metadata and the event handler which is invoked whenever the command is triggered. A simple
-example of a Velen Command is:
-```java
-VelenCommand.of(
-    // The name of the command.
-    "hi",
+# 🪞 Building Commands with Velen Mirror
+Velen Mirror has made building commands with Velen far easier, readable, and compatible with both slash and message commands without changing structures and so forth, but before we can move forward with building commands, let us first understand the concept of Velen Mirror that is now considered the main constructor for commands of Velen.
 
-    // The velen instance.
-    velen,
+## 🎁 What is Velen Mirror
+Velen Mirror is the new command constructor system of Velen that aims to separate the nature of your code and 
+the command constructors which tends to be a mess especially for bots with tons of commands. Mirror is far cleaner
+and verbose to read than ordinary Java builders, written under the `.velen` syntax.
 
-    // The event handler which will be invoked if the command is triggered.
-    (event, message, user, arg) -> event.getChannel().sendMessage("Hello!"))
+To fully understand the outline of Mirror, let us take a glance at a simple ping-pong command that can be found written
+similarly on both Message and Slash folders but adapted to their own use-case. Our example here will showcase how they can
+be written in Hybrid Command.
 
-  // Attach directly to the Velen instance.
-  .attach();
+## 🎂 Ping-Pong with Velen Mirror
+Now that we know of all the currently possible options of Velen Mirror, let us start to minimize
+the file to view the actual parts of the command, shall we?
 
-// Short form
-VelenCommand.of("hi", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hello!")).attach();
-```
-
-The example above will trigger if a user says `v.hi` *or whatever the prefix you are using* and will reply with: `Hello!`
-while also using the default cooldown. If you want to change the cooldown, simply add `setCooldown(Duration.ofSeconds(someNumber))`
-for example (2 second cooldown):
-```java
-VelenCommand.of("hi", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hello!"))
-                .setCooldown(Duration.ofSeconds(2)).attach();
-```
-
-If you want to disable cooldown for the command, simply set the duration to zero like below:
-```java
-VelenCommand.of("hi", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hello!"))
-                .setCooldown(Duration.ofSeconds(0)).attach();
-```
-
-Locking a certain command to a certain server:
-```java
-VelenCommand.of("hi", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hello!"))
-                .setServerOnly(true, 807084089013174272L).attach();
-```
-
-Locking a certain command to a certain role:
-```java
-VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hi!"))
-                .requireRole(852650686872813569L)
-                .attach();
-```
-
-Locking a certain command to certain permissions:
-```java
-VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hi!"))
-                .requirePermission(PermissionType.MANAGE_CHANNELS)
-                .attach();
-```
-
-Locking a certain command to only a certain user:
-```java
-VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hi!"))
-                .requireUser(584322030934032393L)
-                .attach();
-```
-
-Adding a shortcut (alias) to a command:
-```java
-VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hello " + user.getName()))
-                .addShortcuts("hi", "konnichiwa")
-                .attach();
-```
-
-Setting a description and usage of the command:
-```java
-VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hi!"))
-                .setDescription("Say Hello to Velen!")
-                .setUsage("hello")
-                .attach();
-```
-
-After setting the description, in case you need to use it for a help command, you can easily get the command
-through the following (this applies to any parameter of a Velen Command):
-```java
-velen.getCommand("hello").ifPresent(command -> System.out.println(command.getDescription));
-```
-
-Additionally, you can set a category which you can retrieve in bulk which is especially handy for help commands:
-```java
-VelenCommand.of("hello", velen, (event, message, user, arg) -> event.getChannel().sendMessage("Hi!"))
-                .setDescription("Say Hello to Velen!")
-                .setUsage("hello")
-                .setCategory("Miscelleanous")
-                .attach();
-```
-
-To retrieve in bulk when building a help command, you can do:
-```java
-velen.getCategory("Miscelleanous");
-```
-The example above will return a `List<VelenCommand>` which you can then use to grab the name of the command,
-description, usage and the category itself.
-
-You can also move the handler to its own class, as seen on the example below:
-
-### ExampleEvent.class
-The event handler class, it's exactly similar to Javacord.
-```java
-class ExampleEvent implements VelenEvent {
-
-        @Override
-        public void onEvent(MessageCreateEvent event, Message message, User user, String[] args) {
-            event.getMessage().reply("This is inside a class!");
-        }
-
+**To see a full explanation of everything, please scroll even more below.**
+### 😲 ping.min.velen
+```dotenv
+&[ping]: hybrid {
+    desc: Do you want to ping-pong with me?
+    usage: ping [pong|ping]
+    usage: ping [ping|pong]
+    shortcut: pong
+    
+    &[response]: option {
+        desc: What kind of move will you make?
+        choice: [PING, PONG]
+        choice: [PONG, PING]
+        required: true
+        type: string
+    }
+    
+    cooldown: 5000
+    handler: hybrid.ping
 }
 ```
 
-### Main.class
-The main class where you register all your Velen commands.
+Doesn't that look quite clean and readable, compare that to the original Java builder method:
 ```java
-// This is pretty much the same as the examples above but with the handler on a different class.
-VelenCommand.of("hi", velen, new ExampleEvent()).attach();
+VelenCommand.ofHybrid("ping", "Do you want to ping-pong with me?",
+        velen, new PingHandler(),
+        SlashCommandOption.createWithChoices(SlashCommandOptionType.STRING, "response", "What kind of move will you make?", true, 
+        Arrays.asList(
+                SlashCommandOptionChoice.create("ping", "pong"),
+                SlashCommandOptionChoice.create("pong", "ping")
+        )))
+        .addFormats("ping :[response::(ping,pong)::required()]")
+        .addShortcut("pong")
+        .addUsages("ping [pong|ping]", "ping [ping|pong]")
+        .attach();
 ```
+
+And now, imagine the same command but with two or four options, doesn't it look a bit too meh?
+That is what was Velen Mirror was created for, to mirror a cleaner and readable look of command constructing.
+
+## 🔬 Mirror Explanation
+Now, you may be thinking... can I have an explanation and more details about the currently available ways
+of creating commands and options? Don't worry, feel free to look at here.
+**Note: I will be showing all the possible options and their explanation in the code block below**
+
+### ⏱ Ping.velen
+```dotenv
+# This is how we specify what category the command
+# will be located on.
+# &[fun]: category
+
+# We construct the name and type of the 
+# command using this, you can change the type of this to slash
+# and it will still work, change it to message and it will still work again.
+&[ping]: hybrid {
+
+    # This is the description of the command that will show up in
+    # slash commands and also can be fetched via getDescription method.
+    desc: Do you want to ping-pong with me?
+    
+    # This is how we initialize a usage that can be fetched via
+    # the getUsages method, which returns back a list because there can be
+    # multiple usages in a single command.
+    usage: ping [pong|ping]
+    usage: ping [ping|pong]
+    
+    # This is otherwise called an alias of a command, this only applies
+    # to message commands but can be placed in hybrid commands as it utilizes
+    # message commands as well.
+    shortcut: pong
+    
+    # This is how you initialize an option, if you want to setup a subcommand
+    # all you have to do is change `option` to `subcommand` and wrap the options
+    # inside the brackets, the same thing for `subcommand_group`.
+    &[response]: option {
+        desc: What kind of move will you make?
+        
+        # This is how you initialize choices in hybrid and slash commands.
+        # because slash commands uses [key, value], it is required here.
+        # but on message commands, you can use [choiceOne, choiceTwo, choiceThree].
+        # In our case, we are using [USER'S CHOICE, OUR RESPONSE].
+        # Read the Options Wiki to understand more: https://github.com/ShindouMihou/Velen/wiki/Mastering-Velen-Options
+        choice: [PING, PONG]
+        choice: [PONG, PING]
+        
+        # This is how we make a slash command option required.
+        # Message commands always has options required.
+        required: true
+        
+        # This can be placed on the last option of a command
+        # to tell Velen to grab all the input of the user and squash
+        # it into this option, for example, Hello World would be returned
+        # if this option is enabled instead of just "Hello"
+        # but you can also replicate this behavior by wrapping the user input
+        # in quotes like: "Hello World".
+        # has_many: true
+        
+        # You can specify the type of this option, there is quite a bit
+        # of options and to list them all:
+        #
+        # user, channel, role, numeric, boolean, mentionable, number, integer : These will all convert to their slash command equivalent.
+        # user, channel, role, message, emoji, webhook, boolean, numeric, integer, string: These will all convert to string on slash command
+        # but the second line of types will be aliased to their regex pattern (or algorithm) for message commands.
+        type: string
+        
+        # You can also set regex patterns required for an option
+        # this only applies to message commands at the moment though.
+        # regex: ^[0-9]+
+    }
+    
+    # This is how you specify the cooldown in milliseconds.
+    # It must be in milliseconds.
+    cooldown: 5000
+    
+    # This is how you specify a command format using message commands.
+    # You should generally not use this and simply use the option constructor
+    # shown above since it will also be easier to move to slash commands.
+    # This is how the resposne option above looks though if you were to convert
+    # it to a command format.
+    # has_formats: ping :[response::(ping,pong)::required()]
+    
+    # This is how you tell Velen to make this command only respond
+    # to servers.
+    # server_only: [true]
+    
+    # This is how you tell Velen to make this command only in 
+    # the specified server (also register the slash command there).
+    # server_only: [true, 123123123123L]
+    
+    # This is how you tell Velen to limit this command to only
+    # the people with these permissions. 
+    # 
+    # For a list of permissions, please use the names of the enums on
+    # https://github.com/Javacord/Javacord/blob/master/javacord-api/src/main/java/org/javacord/api/entity/permission/PermissionType.java
+    # permissions: [MANAGE_SERVER, ADMINISTRATOR]
+    
+    # This is how you tell Velen to limit this command to
+    # the people with the specific roles.
+    # roles: [123123123L, 123123123L]
+    
+    # This is how we specify the handler for the command.
+    # The best practice right now is to place [command type].[command name] 
+    # to make them easier to find, you can also just go with [command name] or 
+    # some other name.
+    handler: hybrid.ping
+    
+    # If you want to separate the handling for both message and slash
+    # you can tell Velen by replacing the handler above with these two.
+    # handler: message.ping
+    # handler: slash.ping
+}
+```
+
+## 🚉 Handlers
+
+You may be thinking now, where is the logic behind how this ping command will work?
+```java
+Velen velen = Velen.ofDefaults();
+velen.addHandler("hybrid.ping", (event, responder, user, args) -> {
+   args.withName("response").flatMap(VelenOption::asString).ifPresent(s -> responder.setContent(s).respond());
+});
+```
+
+# 🎭  Conclusion
+
+And that's quite literally how the command works, in fact, you can make it into two lines but for the sake for
+readability, I've decided to expand the lambda function. Velen allows you to have a single handler for both message
+and slash commands which is a key feature of the framework, but you can also opt to using multiple handlers.
+
+That is the beauty of Velen Mirror and how you can make an entire Discord bot with very little code, did you like it?
