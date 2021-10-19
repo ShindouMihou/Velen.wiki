@@ -59,6 +59,8 @@ Now, you may be thinking... can I have an explanation and more details about the
 of creating commands and options? Don't worry, feel free to look at here.
 **Note: I will be showing all the possible options and their explanation in the code block below**
 
+> I recommend taking a read on https://github.com/ShindouMihou/Velen/wiki/Mastering-Velen-Options as well to understand subcommand and subcommand groups on Velen.
+
 ### ⏱ Ping.velen
 ```dotenv
 # This is how we specify what category the command
