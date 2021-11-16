@@ -185,6 +185,24 @@ Velen can automatically load all the commands for you, all you have to do is spe
 velen.loadFrom("examples");
 ```
 
+## 🏟️ Automating slash command updating and creation
+Velen supports automatic updating and creating of slash commands using its own `VelenObserver` which collects all the slash commands registered on Discord (if there are any) and compares it with the ones that are on its registry. A simple example of utilizing the component is:
+```java
+Velen velen = Velen.ofDefaults();
+
+.. Imagine there are handlers here.
+velen.loadFrom("examples");
+DiscordApi api = ...;
+
+new VelenObserver(api, ObserverMode.MASTER).observe(velen);
+```
+
+What the above does is create a new `VelenObserver` instance that has a mode selection to suit your needs. There are four different modes to `VelenObserver`:
+- `MASTER`: This both updates and creates commands that need to be registered or updated to Discord's API.
+- `UPDATE`: This only performs updates to commands that it finds are outdated on Discord's end (for example, a change in the description of a command).
+- `CREATE`: This only performs create requests to Discord API over commands that it cannot find from Discord's API.
+- `WATCHDOG`: This logs both commands that needs to be updated or created instead of doing any other extra work.
+
 # 🎭  Conclusion
 
 And that's quite literally how the command works, in fact, you can make it into two lines but for the sake for
