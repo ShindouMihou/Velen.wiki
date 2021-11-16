@@ -140,6 +140,10 @@ of creating commands and options? Don't worry, feel free to look at here.
     # This is how you tell Velen to make this command only respond
     # to servers.
     # server_only: [true]
+
+    # This sets the default permission used for the command.
+    # You can use this to enable this command only for server admins or server owners (works with slash commands and message).
+    # default_permission: true
     
     # This is how you tell Velen to make this command only in 
     # the specified server (also register the slash command there).
