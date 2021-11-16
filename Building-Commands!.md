@@ -54,6 +54,40 @@ VelenCommand.ofHybrid("ping", "Do you want to ping-pong with me?",
 And now, imagine the same command but with two or four options, doesn't it look a bit too meh?
 That is what was Velen Mirror was created for, to mirror a cleaner and readable look of command constructing.
 
+## 🚉 Handlers
+
+You may be thinking now, where is the logic behind how this ping command will work?
+```java
+Velen velen = Velen.ofDefaults();
+velen.addHandler("hybrid.ping", (event, responder, user, args) -> {
+   args.withName("response").flatMap(VelenOption::asString).ifPresent(s -> responder.setContent(s).respond());
+});
+```
+
+## 🍡 Loading Commands
+Velen can automatically load all the commands for you, all you have to do is specify all the folders that you want Velen to load. For example, if you want Velen to load all the commands in `examples` folder which includes (message, slash, and hybrid), all you have to do is add this line of code:
+```java
+velen.loadFrom("examples");
+```
+
+## 🏟️ Automating slash command updating and creation
+Velen supports automatic updating and creating of slash commands using its own `VelenObserver` which collects all the slash commands registered on Discord (if there are any) and compares it with the ones that are on its registry. A simple example of utilizing the component is:
+```java
+Velen velen = Velen.ofDefaults();
+
+.. Imagine there are handlers here.
+velen.loadFrom("examples");
+DiscordApi api = ...;
+
+new VelenObserver(api, ObserverMode.MASTER).observe(velen);
+```
+
+What the above does is create a new `VelenObserver` instance that has a mode selection to suit your needs. There are four different modes to `VelenObserver`:
+- `MASTER`: This both updates and creates commands that need to be registered or updated to Discord's API.
+- `UPDATE`: This only performs updates to commands that it finds are outdated on Discord's end (for example, a change in the description of a command).
+- `CREATE`: This only performs create requests to Discord API over commands that it cannot find from Discord's API.
+- `WATCHDOG`: This logs both commands that needs to be updated or created instead of doing any other extra work.
+
 ## 🔬 Mirror Explanation
 Now, you may be thinking... can I have an explanation and more details about the currently available ways
 of creating commands and options? Don't worry, feel free to look at here.
@@ -172,40 +206,6 @@ of creating commands and options? Don't worry, feel free to look at here.
     # handler: slash.ping
 }
 ```
-
-## 🚉 Handlers
-
-You may be thinking now, where is the logic behind how this ping command will work?
-```java
-Velen velen = Velen.ofDefaults();
-velen.addHandler("hybrid.ping", (event, responder, user, args) -> {
-   args.withName("response").flatMap(VelenOption::asString).ifPresent(s -> responder.setContent(s).respond());
-});
-```
-
-## 🍡 Loading Commands
-Velen can automatically load all the commands for you, all you have to do is specify all the folders that you want Velen to load. For example, if you want Velen to load all the commands in `examples` folder which includes (message, slash, and hybrid), all you have to do is add this line of code:
-```java
-velen.loadFrom("examples");
-```
-
-## 🏟️ Automating slash command updating and creation
-Velen supports automatic updating and creating of slash commands using its own `VelenObserver` which collects all the slash commands registered on Discord (if there are any) and compares it with the ones that are on its registry. A simple example of utilizing the component is:
-```java
-Velen velen = Velen.ofDefaults();
-
-.. Imagine there are handlers here.
-velen.loadFrom("examples");
-DiscordApi api = ...;
-
-new VelenObserver(api, ObserverMode.MASTER).observe(velen);
-```
-
-What the above does is create a new `VelenObserver` instance that has a mode selection to suit your needs. There are four different modes to `VelenObserver`:
-- `MASTER`: This both updates and creates commands that need to be registered or updated to Discord's API.
-- `UPDATE`: This only performs updates to commands that it finds are outdated on Discord's end (for example, a change in the description of a command).
-- `CREATE`: This only performs create requests to Discord API over commands that it cannot find from Discord's API.
-- `WATCHDOG`: This logs both commands that needs to be updated or created instead of doing any other extra work.
 
 # 🎭  Conclusion
 
