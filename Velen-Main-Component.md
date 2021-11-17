@@ -10,14 +10,14 @@ Velen velen = Velen.builder()
   .setDefaultPrefix("v.")
 
   // Sets the message to be sent once every ratelimit cycle if the user is rate-limited.
-  .setRatelimitedMessage((remainingSeconds, user, channel, command) -> "You are currently rate-limited for " + remainingSeconds + " seconds.")
+  .setRatelimitedMessage(VelenRatelimitMessage.ofNormal((remainingSeconds, user, channel, command) -> "Please wait " + remainingSeconds + " seconds to use this command!"))
 
   // Set the message to be sent if the user doesn't have all the permissions needed to use the command. (default)
-  .setNoPermissionMessage((permission, user, channel, command) -> "You need the permission(s): " + permission.stream()
-    .map(Enum::name).collect(Collectors.joining(",")) + " to use this command!")
+  .setNoPermissionMessage(VelenPermissionMessage.ofNormal((permission, user, channel, command) -> "You do not have the permission(s): " 
+                     + permission.stream().map(PermissionType::name).collect(Collectors.joining(", ")) + " to use this command!"))
 
   // Set the message to be sent if the user doesn't have the proper roles to use the command. (default)
-  .setNoRoleMessage((roles, user, channel, command) -> "You need the role(s): " + roles + " to use this command!")
+ .setNoRoleMessage(VelenRoleMessage.ofNormal((roles, user, channel, command) -> "You do not have the role(s): " + roles + " to use this command!"))
 
   // Sets the prefix manager which is a more advanced default prefix which allows you to fetch
   // prefixes from a database for per-server prefixes, example below.
