@@ -73,7 +73,7 @@ After building your Velen instance, you can finally attach it to Javacord to sta
 after building it is simply `.addListener(velen)` on your DiscordApiBuilder, example:
 ```java
 Velen velen = Velen.builder().setDefaultPrefix("v.").build();
-Velen.load("examples");
+velen.loadFrom("examples");
 
 DiscordApi api = new DiscordApiBuilder().setToken(token)
                  .addListener(velen).login().join();
