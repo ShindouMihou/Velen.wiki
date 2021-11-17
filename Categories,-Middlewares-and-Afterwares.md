@@ -5,6 +5,8 @@ Velen offers three features that reduce the amount of code that you need to use,
 Middlewares are like judges, they intercept commands before it reaches completion, deciding whether the user executing the command meets the conditions needed for the command or not. Middlewares, as its name implies, is executed between the moment Discord sends the event to the bot and the moment before the command is executed which gives you the power to choose whether to stop the user from moving forward or not.
 
 This is inspired by Laravel's implementation wherein you have to specify whether to allow the command to execute or not. An example of a middleware is:
+
+> 🔴 We do not recommend using middleware for logging command execution, etc. Please use afterwares instead, but for the sake of simplicity of the example, we will use it here.
 ```java
 velen.addHybridMiddleware("log_command", (event, arguments, command, gate) -> {
     System.out.println(event.getUser().getId() + " executed " + command.getName());
@@ -38,12 +40,20 @@ You can add middleware to your commands or categories by adding this one piece o
 middleware: name_of_middleware
 ```
 
-## 🪐 Afterwares (TO BE IMPLEMENTED)
+## 🪐 Afterwares
 Afterwares is a similar implementation to Middlewares, but instead of being executed between, afterwares are executed **__AFTER__** a command was executed (with executed being the event being dispatched to your code from Velen). You can think of this as "aftershocks" and this generally contains the `event`. **BUT**, do note that the responder methods for slash commands may end up useless at that point and may cause you errors. The `event` argument should just be meant for fetching information such as the user id and so forth.
 
 An example of an afterware is:
 ```java
-// To be implemented to Velen
+velen.addHybridAfterware("hybrid.log_command",
+                (event, arguments, command) -> System.out.println(event.getUser().getId() + " used the command : " + command.getName()));
+
+velen.addMessageAfterware("message.log_command",
+                (event, command, options) -> System.out.println(event.getMessageAuthor().getId() + " used the command : " + command.getName()));
+
+velen.addSlashAfterware("slash.log_command",
+                (event, command) -> System.out.println(event.getSlashCommandInteraction().getUser().getId() +
+                        " used the command : " + command.getName()));
 ```
 
 You can add afterwares to your commands or categories by adding this one piece of line:
