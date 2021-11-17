@@ -9,37 +9,13 @@ For a more organized look-through at Velen, please check our [GitHub Wiki](https
 where everything is more organized and easier to read.
 
 ## 🔌 Requirements
-Velen only has one requirements and that is the latest Javacord, this will be
-updated everytime Javacord releases a new patch. Please ensure your Javacord version
+Velen only has one requirement and that is the latest Javacord, this will be
+updated every time Javacord releases a new patch. Please ensure your Javacord version
 will be always up-to-date when using Velen!
 - Javacord v3.4.0
 
 ## 📚 Wiki & Guide
-As of Velen 3.0, the wiki explains not much compared to the examples for building commands and also fetching commands, we highly recommend taking a look at our examples instead to see a good look over how Velen looks:
-- [MUST READ FIRST](https://github.com/ShindouMihou/Velen/tree/master/examples)
-- [Hybrid Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/hybrid)
-- [Message Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/message)
-- [Slash Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/slash)
-
-We highly recommend reading our wiki where everything is explained more in detailed
-- [Getting Started](https://github.com/ShindouMihou/Velen/wiki/Getting-Started)
-- [Building Velen Component](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)
-- [Building Message, Hybrid and Slash Commands](https://github.com/ShindouMihou/Velen/wiki/Building-Commands!)
-- [Mastering Velen Options](https://github.com/ShindouMihou/Velen/wiki/Mastering-Velen-Options)
-- [Customizing Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager)
-- [Customizing Messages](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component)
-- [Customizing Cooldowns](https://github.com/ShindouMihou/Velen/wiki/Rate-limiter)
-- [Blacklist or Ignoring Users](https://github.com/ShindouMihou/Velen/wiki/Blacklist!)
-- [Fuzzy Command Suggestion](https://github.com/ShindouMihou/Velen/wiki/Fuzzy-Command-Suggestion)
-- [Simple Pagination](https://github.com/ShindouMihou/Velen/wiki/Velen-Pagination-Helper)
-- [Velen Utilities](https://github.com/ShindouMihou/Velen/wiki/Velen-Utils)
-
-## ✔️ Ping-Pong Example
-All examples are located at the examples folders below.
-- [MUST READ FIRST](https://github.com/ShindouMihou/Velen/tree/master/examples)
-- [Hybrid Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/hybrid)
-- [Message Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/message)
-- [Slash Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/slash)
+Please view the side-bar for the recommended reading order.
 
 ## ❤️ Installation
 We are currently disabling Maven Central until Javacord's 3.4.0 is released officially, for now, [please use Jitpack in the meantime](https://jitpack.io/#pw.mihou/Velen)
