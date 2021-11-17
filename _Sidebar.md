@@ -12,3 +12,9 @@
 10. [Simplified Pagination](https://github.com/ShindouMihou/Velen/wiki/Velen-Pagination-Helper)
 11. [Extra Utilities](https://github.com/ShindouMihou/Velen/wiki/Velen-Utils)
 12. [Deployment](https://github.com/ShindouMihou/Velen/wiki/Deployment)
+
+## Examples
+1. [Hybrid Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/hybrid)
+2. [Message Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/message)
+3. [Slash Commands](https://github.com/ShindouMihou/Velen/tree/master/examples/slash)
+4. [Categories](https://github.com/ShindouMihou/Velen/tree/master/examples/categories)
