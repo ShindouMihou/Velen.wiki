@@ -3,7 +3,7 @@ This part of the wiki aims to get you comfortable with using Velen as fast as po
 
 We highly recommend understanding **Javacord** and **Discord Bot Development** first (along with **Java**) before getting into Velen as this library uses plentiful of `Lambdas` and a little bit of `Optionals` along with `CompletableFutures` which aren't for pure beginners of Java.
 
-## Setting Up Velen
+## 💭 Setting Up Velen
 To setup Velen, you first have to create a `Velen` component (Read more at [Velen Component Page](https://github.com/ShindouMihou/Velen/wiki/Velen-Main-Component)) which is the main component of Velen which is in charge of handling and processing everything. The component is extremely configurable with plenty of options to use which we will be going through one by one later, but first, let us create a Velen component through the builder:
 ```java
 Velen velen = Velen.builder().build();
@@ -11,7 +11,7 @@ Velen velen = Velen.builder().build();
 
 Simple, right? Buuuuut! That is not what Velen is for, the purpose of Velen is to simplify the process of making commands in Javacord while also being flexible which is why those configuration options exists. Let us first get into the simplest part which is changing the default cooldown (rate-limiter) of all commands.
 
-## Rate-limiters (a.k.a Cooldowns)
+## ⏲️ Rate-limiters (a.k.a Cooldowns)
 The default rate-limiter or cooldown of all Velen commands can only be configured during the building process of Velen, there are only two settings which you can change and those are the message sent (when the user **first** attempts to execute the command while on cooldown) and the default cooldown time of all the commands (which is used if the command does not have a cooldown specified).
 
 Changing the default cooldown time is simply adding one line to the builder:
@@ -23,13 +23,13 @@ Velen velen = Velen.builder()
 
 By default, the default cooldown time is of ten seconds but you can change it per-command and globally.
 
-## Configuring Messages & Prefix Manager
+## 🍖 Configuring Messages & Prefix Manager
 
 As of Velen 2.0, these two categories on this page has been deprecated in favor of their own Wiki Page which is a more organized, simpler and more detailed understanding of each categories:
 - [Configurable Message](https://github.com/ShindouMihou/Velen/wiki/Velen-Message-Component)
 - [Prefix Manager](https://github.com/ShindouMihou/Velen/wiki/Prefix-Manager)
 
-## Blacklisting (ignoring users)
+## 👨🏻‍⚖️ Blacklisting (ignoring users)
 Velen supports blacklisting users from triggering commands on the bot which you can easily setup by adding a Blacklist on the builder (non-persistent blacklist example):
 ```java
 Velen velen = Velen.builder().setBlacklist(new VelenBlacklist()).build();
@@ -68,7 +68,7 @@ is expected to be something similar like: `If the user is on the database, then 
 since a null blacklist is a signal to the application that we are not using a blacklist (to stop the application from heading
 to the blacklist and getting the value and instead assume no one is blacklisted).**
 
-## Finalizing Velen
+## 🔚 Finalizing Velen
 After building your Velen instance, you can finally attach it to Javacord to start listening. All you have to do to make Velen work
 after building it is simply `.addListener(velen)` on your DiscordApiBuilder, example:
 ```java
@@ -79,8 +79,8 @@ DiscordApi api = new DiscordApiBuilder().setToken(token)
                  .addListener(velen).login().join();
 ```
 
-## Building Commands
+## 💯 Building Commands
 As of Velen 3.0, creating commands in the newer way has become a bit more complicated in a sense, please read its dedicated wiki page instead: [Building Commands!](https://github.com/ShindouMihou/Velen/wiki/Building-Commands!)
 
-## Ending
+## 🔚 🔚 Ending
 The guide here are all simple implementations of how to get started with Velen, if you want to learn more about the components, we highly recommend reading the other parts of the [GitHub Wiki](https://github.com/ShindouMihou/Velen/wiki)
