@@ -45,7 +45,7 @@ VelenCommand.ofHybrid("ping", "Do you want to ping-pong with me?",
                 SlashCommandOptionChoice.create("ping", "pong"),
                 SlashCommandOptionChoice.create("pong", "ping")
         )))
-        .addFormats("ping :[response::(ping,pong)::required()]")
+        .addFormats("ping :[response::(ping,pong)::(pong,ping)::required()]")
         .addShortcut("pong")
         .addUsages("ping [pong|ping]", "ping [ping|pong]")
         .attach();
@@ -127,9 +127,7 @@ of creating commands and options? Don't worry, feel free to look at here.
     &[response]: option {
         desc: What kind of move will you make?
         
-        # This is how you initialize choices in hybrid and slash commands.
-        # because slash commands uses [key, value], it is required here.
-        # but on message commands, you can use [choiceOne, choiceTwo, choiceThree].
+        # This is how you initialize choices in hybrid, message and slash commands.
         # In our case, we are using [USER'S CHOICE, OUR RESPONSE].
         # Read the Options Wiki to understand more: https://github.com/ShindouMihou/Velen/wiki/Mastering-Velen-Options
         choice: [PING, PONG]
