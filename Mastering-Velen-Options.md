@@ -90,11 +90,8 @@ To understand Options, let us first take a look at all the possible values of an
    # Options that the user does not input will be omitted for message commands.
    required: boolean
 
-   # This how you initialize or enforce choices into both slash and message commands (respectively).
-   # Slash commands uses [array of two] because slash commands are required to be [key, value]
-   # Message commands uses [array of names] which means you can specify as much choices as you want
-   # and the value will be exactly that.
-   choice: [array of two] || [array of names]
+   # This is how you initialize or enforce choices into both slash and message commands (respectively).
+   choice: [array of two]
 }
 ```
 
