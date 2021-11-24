@@ -86,7 +86,28 @@ What the above does is create a new `VelenObserver` instance that has a mode sel
 - `MASTER`: This both updates and creates commands that need to be registered or updated to Discord's API.
 - `UPDATE`: This only performs updates to commands that it finds are outdated on Discord's end (for example, a change in the description of a command).
 - `CREATE`: This only performs create requests to Discord API over commands that it cannot find from Discord's API.
-- `WATCHDOG`: This logs both commands that needs to be updated or created instead of doing any other extra work.
+- `WATCHDOG`: This logs both commands that need to be updated or created instead of doing any other extra work.
+
+## 🌟 Indexing Slash Commands
+Slash Command Indexes are a critical factor especially for bots that are utilizing server-specific slash commands and global commands that have the same name. Indexes also improve slash command performances by changing from O(n) algorithm to O(1) algorithm which, although minor, is still a performance improvement.
+
+> 🔴 Indexes calls requests to Discord at start-up that requests all slash commands, for global and servers (if you specify to index server-specific slash commands as well). It can increase your bot's loading time up to one to ten seconds or longer depending on the number of commands, **BUT**, it should only take a single second or even less if you don't have any server-specific commands.
+
+To perform a global-only slash command index, all you need is to add this line:
+```java
+Velen velen = ...;
+DiscordApi api = ...;
+
+velen.index(api).join();
+```
+
+To perform a server-specific plus global slash command index, you can add this line instead:
+```java
+velen.index(true, api).join();
+```
+
+#### 🈂️ How does indexing work?
+Slash Command Indexes fetches the ID of the slash command and matches it to the appropriate slash command that it is intended for using cues such as `server_id` and `name` then saves them for use. The command handler for slash commands will prioritize indexes over the O(n) algorithm if there is any, but will revert to O(n) at any point in time if needed.
 
 ## 🔬 Mirror Explanation
 Now, you may be thinking... can I have an explanation and more details about the currently available ways
